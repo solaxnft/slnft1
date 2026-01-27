@@ -17,10 +17,8 @@
 .sb--icon-container {
     display: flex;
     flex-direction: column;
-
-    height: 67.5rem;
+    height: 100vh;
     width: 5rem;
-
     align-items: center;
 }
 

@@ -9,16 +9,17 @@ import {
 } from '@solana/wallet-adapter-react-ui';
 import { clusterApiUrl } from '@solana/web3.js';
 import Marketplace from './marketplace/page';
+import { WalletProvider as CustomWalletProvider } from './contexts/WalletContext';
 
 // Default styles that can be overridden by your app
 require('@solana/wallet-adapter-react-ui/styles.css');
 
 const Wallet: FC = () => {
     // The network can be set to 'devnet', 'testnet', or 'mainnet-beta'.
-    const network = WalletAdapterNetwork.Devnet;
+    const network = WalletAdapterNetwork.Mainnet;
 
     // You can also provide a custom RPC endpoint.
-    const endpoint = useMemo(() => clusterApiUrl(network), [network]);
+    const endpoint = useMemo(() => 'https://hi-11640610.gateway.tatum.io/', []);
 
     const wallets = useMemo(
         () => [
@@ -44,7 +45,9 @@ const Wallet: FC = () => {
       <ConnectionProvider endpoint={endpoint}>
           <WalletProvider wallets={wallets} autoConnect>
               <WalletModalProvider>
-                  <Marketplace />
+                  <CustomWalletProvider>
+                      <Marketplace />
+                  </CustomWalletProvider>
               </WalletModalProvider>
           </WalletProvider>
       </ConnectionProvider>

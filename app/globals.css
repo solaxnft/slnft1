@@ -28,26 +28,31 @@ body {
 
 .App {
   display: flex;
-  height: 67.5rem;
-  width: 120rem;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   background-color: #131129;
-
   font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
 .App-lm {
   display: flex;
-  height: 67.5rem;
-  width: 120rem;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
   background-color: #BCBCBC;
-
   font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 main button {

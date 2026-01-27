@@ -1,7 +1,11 @@
+"use client";
+
 import "./dashboard.css";
 import Trending from "../trending/trending";
 import Featured from "./images/Featured.svg";
 import Avatar from "./images/Avatar.svg";
+import CreateNFTModal from "./CreateNFTModal";
+import { useState } from "react";
 
 import Image from "next/image";
 
@@ -14,6 +18,8 @@ const Dashboard = ({
   displayMode: string;
   data: nftData;
 }) => {
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
   let featuredClass;
   let contContainerClass;
   let discTitleClass;
@@ -40,7 +46,7 @@ const Dashboard = ({
           </div>
           <div className="button--container">
             <button id="discover">Explore</button>
-            <button id="create">Create</button>
+            <button id="create" onClick={() => setIsCreateModalOpen(true)}>Create</button>
           </div>
         </div>
         <div id="explore" className={featuredClass}>
@@ -82,6 +88,11 @@ const Dashboard = ({
         </div>
       </div>
       <Trending displayMode={displayMode} data={data} />
+      <CreateNFTModal 
+        isOpen={isCreateModalOpen} 
+        onClose={() => setIsCreateModalOpen(false)}
+        displayMode={displayMode}
+      />
     </main>
   );
 };

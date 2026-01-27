@@ -7,7 +7,7 @@ import Image from "next/image";
 const Bid = ({ displayMode }: { displayMode: string }) => {
   const Panel = () => {
     return (
-      <div className="checkbox">
+      <div className={panelClass}>
         <input type="checkbox" />
         <div className="nft--container">
           <Image id="nft" src={NFT} alt="nft" />
@@ -41,28 +41,20 @@ const Bid = ({ displayMode }: { displayMode: string }) => {
 
   return (
     <main className={bidClass}>
-      <div>
+      <div className="bid-header">
         <h1>Bids</h1>
-        <div className="lable--container">
+        <div className="bid-welcome">
           <div>Welcome to Bids</div>
-          <div id="lable">
-            <div id="home">Home</div>
-            <div>{`>`}</div>
-            <div id="bids">Bids</div>
+          <div className="breadcrumb">
+            <div className="breadcrumb-item">Home</div>
+            <div className="breadcrumb-separator">{`>`}</div>
+            <div className="breadcrumb-item active">Bids</div>
           </div>
         </div>
       </div>
-      <div>
-        {" "}
-        <div></div>
-        <div></div>
-        <div></div>
-        <div></div>
-      </div>
       <div className="activity--container-label">
-        {" "}
         <h1>Active Bids</h1>
-        <button>Place a Bid</button>
+        <button className="single-line-button">Place a Bid</button>
       </div>
       <div className="activity--container">
         <div className="activity--label">

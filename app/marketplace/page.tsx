@@ -11,6 +11,9 @@ import Settings from "./components/settings/settings";
 import { useState, useEffect } from "react";
 import { NextPage } from "next";
 
+// Disable static generation for this page since it uses wallet context
+export const dynamic = 'force-dynamic';
+
 type nftData = any[] | null;
 
 const Marketplace: NextPage = () => {

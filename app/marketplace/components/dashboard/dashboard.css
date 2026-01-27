@@ -5,21 +5,24 @@ button {
 .cont--container {
     display: flex;
     flex-direction: column;
-    height: 78rem;
-    width: 76.25rem;
+    width: 100%;
+    max-width: 76.25rem;
     color: #FFFFFF;
+    padding-bottom: 2rem;
 }
 
 .cont--container-lm {
     display: flex;
     flex-direction: column;
-    height: 78rem;
-    width: 76.25rem;
+    width: 100%;
+    max-width: 76.25rem;
     color: #000;
+    padding-bottom: 2rem;
 }
 
 .discover--container, .trending, .label {
-    width: 76.25rem;
+    width: 100%;
+    max-width: 76.25rem;
 }
 
 .discover--container {
